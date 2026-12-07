@@ -734,8 +734,8 @@
     }
     /* Quiet seasonal snow */
     .snow { position: fixed; inset: 0; pointer-events: none; z-index: 5; overflow: hidden; }
-    .snow i { position: absolute; top: -12px; border-radius: 50%; background: #9FB3C8; opacity: 0.5; animation: fall linear infinite; }
-    @keyframes fall { to { transform: translate3d(var(--drift), 105vh, 0); } }
+    .snow i { position: absolute; top: -20px; background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23C9A227%27%20stroke-width%3D%271.6%27%20stroke-linecap%3D%27round%27%3E%3Cg%20id%3D%27a%27%3E%3Cpath%20d%3D%27M12%202v20%27/%3E%3Cpath%20d%3D%27M12%205l-2.5-2M12%205l2.5-2M12%2019l-2.5%202M12%2019l2.5%202%27/%3E%3C/g%3E%3Cuse%20href%3D%27%23a%27%20transform%3D%27rotate%2860%2012%2012%29%27/%3E%3Cuse%20href%3D%27%23a%27%20transform%3D%27rotate%28120%2012%2012%29%27/%3E%3C/svg%3E") center/contain no-repeat; opacity: 0.55; animation: fall linear infinite; }
+    @keyframes fall { to { transform: translate3d(var(--drift), 108vh, 0) rotate(var(--spin)); } }
     @media (prefers-reduced-motion: reduce) { .snow { display: none; } }
   </style>
 </head>
@@ -1290,13 +1290,14 @@
        ========================================================================== */
     (function () {
       const snow = document.querySelector('.snow');
-      const n = window.innerWidth < 600 ? 18 : 32;
+      const n = window.innerWidth < 600 ? 14 : 26;
       for (let i = 0; i < n; i++) {
         const f = document.createElement('i');
-        const size = 3 + Math.random() * 4;
+        const size = 8 + Math.random() * 8;
         f.style.width = f.style.height = size + 'px';
         f.style.left = Math.random() * 100 + 'vw';
         f.style.setProperty('--drift', (Math.random() * 60 - 30) + 'px');
+        f.style.setProperty('--spin', (Math.random() > 0.5 ? 180 : -180) + 'deg');
         f.style.animationDuration = (12 + Math.random() * 14) + 's';
         f.style.animationDelay = (-Math.random() * 26) + 's';
         snow.appendChild(f);
