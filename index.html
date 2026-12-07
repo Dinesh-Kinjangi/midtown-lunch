@@ -496,8 +496,12 @@
 
     .cta-btn {
       margin-top: auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       width: 100%;
-      padding: 12px 16px;
+      min-height: 48px;
+      padding: 14px 16px;
       background: var(--ink);
       color: var(--surface);
       border: var(--border);
@@ -506,6 +510,7 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.04em;
+      text-decoration: none;
       box-shadow: var(--shadow-sm);
       transition: transform 0.12s ease, box-shadow 0.12s ease;
     }
@@ -513,6 +518,31 @@
     .cta-btn:hover {
       transform: translate(-1px, -1px);
       box-shadow: 3px 3px 0 #57534E;
+    }
+
+    .spot-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .spot-links a {
+      color: var(--ink-muted);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .spot-links a:hover {
+      color: var(--ink);
+    }
+
+    .spot-meta {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--ink-muted);
     }
 
     /* ==========================================================================
@@ -687,130 +717,6 @@
       background: var(--bg);
     }
 
-    /* ==========================================================================
-       LOCK-IN / SHARE MODAL
-       ========================================================================== */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(20, 20, 20, 0.58);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 100;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-panel {
-      background: var(--surface);
-      border: var(--border);
-      box-shadow: 6px 6px 0 var(--ink);
-      width: 100%;
-      max-width: 480px;
-      padding: 22px 20px;
-      position: relative;
-      max-height: 92vh;
-      overflow-y: auto;
-    }
-
-    .modal-close {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      width: 32px;
-      height: 32px;
-      border: 1.5px solid var(--ink);
-      background: var(--bg);
-      font-family: var(--font-mono);
-      font-size: 1.1rem;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .modal-eyebrow {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: var(--green);
-      margin-bottom: 4px;
-    }
-
-    .modal-title {
-      font-size: 1.55rem;
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
-
-    .modal-sub {
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      color: var(--ink-muted);
-      margin-bottom: 16px;
-    }
-
-    .field-label {
-      display: block;
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      margin-bottom: 6px;
-    }
-
-    .reply-textarea {
-      width: 100%;
-      min-height: 82px;
-      padding: 10px 12px;
-      background: var(--bg);
-      border: var(--border);
-      font-size: 0.92rem;
-      line-height: 1.45;
-      resize: vertical;
-      margin-bottom: 14px;
-      outline: none;
-    }
-
-    .reply-textarea:focus {
-      background: var(--surface);
-    }
-
-    .share-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .share-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .share-link-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 11px 12px;
-      background: var(--bg);
-      border: var(--border);
-      box-shadow: var(--shadow-sm);
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      text-align: center;
-    }
-
-    .share-link-btn:hover {
-      background: var(--accent-yellow);
-    }
   </style>
 </head>
 <body>
@@ -857,7 +763,7 @@
               placeholder="Name a spot (optional)..."
               maxlength="80"
             />
-            <button type="button" class="cta-btn" id="pickMySpotBtn">Pick My Spot</button>
+            <a class="cta-btn" id="pickMySpotBtn" href="#" target="_blank" rel="noopener noreferrer">Pick this one</a>
           </div>
         </div>
       </section>
@@ -867,37 +773,6 @@
     <section id="panelQuiz" class="tab-panel" aria-label="The 3-Question Quiz">
       <div class="quiz-card" id="quizContainer"></div>
     </section>
-  </div>
-
-  <!-- Lock-In / Share Modal -->
-  <div class="modal-backdrop" id="shareModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal-panel">
-      <button type="button" class="modal-close" id="closeModalBtn" aria-label="Close">&times;</button>
-      <div class="modal-eyebrow" id="modalEyebrow">Locked In</div>
-      <h2 class="modal-title" id="modalTitle">Restaurant Name</h2>
-      <div class="modal-sub" id="modalSub">Neighborhood · Address</div>
-
-      <label for="modalNoteInput" class="field-label">Add a quick note (optional)</label>
-      <input
-        type="text"
-        id="modalNoteInput"
-        class="text-input"
-        style="margin-bottom: 14px;"
-        placeholder="e.g., 12:30 works great!"
-        maxlength="120"
-      />
-
-      <label for="replyPreview" class="field-label">Reply Preview (editable)</label>
-      <textarea id="replyPreview" class="reply-textarea"></textarea>
-
-      <div class="share-stack">
-        <button type="button" class="cta-btn" id="copyReplyBtn">Copy Reply</button>
-        <div class="share-row">
-          <a href="#" class="share-link-btn" id="smsBtn">Send via Text</a>
-          <a href="#" target="_blank" rel="noopener noreferrer" class="share-link-btn" id="waBtn">Send via WhatsApp</a>
-        </div>
-      </div>
-    </div>
   </div>
 
   <script>
@@ -922,7 +797,10 @@
           'Roasted Beets',
           'Spaghetti with garlic & chilies',
           'Fusilli Arrabbiata'
-        ]
+        ],
+        website: 'https://www.lartusi.com/',
+        maps: 'https://www.google.com/maps/search/228%20West%2010th%20Street%2C%20New%20York%2C%20NY%2010014',
+        address: '228 W 10th St, New York, NY'
       },
       {
         id: 'cafeluce',
@@ -942,7 +820,10 @@
           'Limoncello Pasta',
           'Alla Vodka',
           'Cacio e Pepe'
-        ]
+        ],
+        website: 'https://www.cafelucenyc.com/midtown-east',
+        maps: 'https://www.google.com/maps/search/?api=1&query=Cafe%20Luce%20Midtown%20East%20235%20E%2053rd%20St%20New%20York%20NY%2010022',
+        address: '235 E 53rd St, New York, NY'
       },
       {
         id: 'hernameishan',
@@ -961,7 +842,10 @@
           'Corn & Cream Croquettes',
           'Sautéed Rice Cake with yuzu-gochujang',
           'Bibimbap'
-        ]
+        ],
+        website: 'https://www.hernameishan.com/',
+        maps: 'https://www.google.com/maps/search/?api=1&query=Her+Name+is+Han%2C+17+E+31st+St%2C+New+York%2C+NY',
+        address: '17 E 31st St, New York, NY'
       },
       {
         id: 'mitrthai',
@@ -980,9 +864,29 @@
           'Kabocha Salad',
           'Mango Avocado Salad',
           'Panang Curry'
-        ]
+        ],
+        website: 'https://mitrthainyc.com/',
+        maps: 'https://www.google.com/maps?q=37+West+46th+Street+New+York+NY',
+        address: '37 W 46th St, New York, NY'
       }
     ];
+
+    const WHATSAPP_NUMBER = '19789677432';
+
+    function whatsAppUrl(name, address) {
+      let msg = `I pick ${name}! 🍽️`;
+      if (address) msg += ` ${address}`;
+      return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+    }
+
+    function spotLinksHtml(spot) {
+      return `<p class="spot-links"><a href="${spot.website}" target="_blank" rel="noopener noreferrer">Website</a><span aria-hidden="true">·</span><a href="${spot.maps}" target="_blank" rel="noopener noreferrer">Map</a></p>`;
+    }
+
+    function pickThisLink(name, address, extraStyle) {
+      const style = extraStyle ? ` style="${extraStyle}"` : '';
+      return `<a class="cta-btn" href="${whatsAppUrl(name, address)}" target="_blank" rel="noopener noreferrer"${style}>Pick this one</a>`;
+    }
 
     /* ==========================================================================
        PUZZLE STATE
@@ -1058,19 +962,11 @@
               <div class="dishes-wrap">
                 ${spot.dishes.map((d) => `<span class="dish-chip">${d}</span>`).join('')}
               </div>
-              <button type="button" class="cta-btn" data-lock="${spot.id}">Lock This In</button>
+              ${spotLinksHtml(spot)}
+              ${pickThisLink(spot.name, spot.address)}
             </div>
           </div>
         `;
-
-        card.querySelector(`[data-lock="${spot.id}"]`).addEventListener('click', (e) => {
-          e.stopPropagation();
-          openShareModal({
-            isCustom: false,
-            name: spot.name,
-            sub: spot.topBar
-          });
-        });
         return;
       }
 
@@ -1333,7 +1229,6 @@
       const tag = document.activeElement.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA') return;
       if (!document.getElementById('panelPuzzles').classList.contains('active')) return;
-      if (document.getElementById('shareModal').classList.contains('open')) return;
 
       const st = puzzleState[activeCardId];
       if (!st || st.solved) return;
@@ -1357,15 +1252,16 @@
     /* ==========================================================================
        OPTION 05 BUTTON
        ========================================================================== */
-    document.getElementById('pickMySpotBtn').addEventListener('click', () => {
-      const customVal = document.getElementById('customSpotInput').value.trim();
-      openShareModal({
-        isCustom: true,
-        name: customVal || 'My Favorite Spot',
-        customName: customVal,
-        sub: 'YOUR PICK · MANHATTAN'
-      });
-    });
+    const pickMySpotBtn = document.getElementById('pickMySpotBtn');
+    const customSpotInput = document.getElementById('customSpotInput');
+
+    function syncCustomPickLink() {
+      const customVal = customSpotInput.value.trim() || 'my favorite spot';
+      pickMySpotBtn.href = whatsAppUrl(customVal);
+    }
+
+    customSpotInput.addEventListener('input', syncCustomPickLink);
+    syncCustomPickLink();
 
     /* ==========================================================================
        TABS SWITCHING
@@ -1511,20 +1407,19 @@
             <p class="scene-line">You're calling it. Drop the name below.</p>
             <input type="text" id="quizCustomInput" class="text-input" placeholder="Restaurant name (optional)..." maxlength="80" />
             <div class="quiz-actions-row">
-              <button type="button" class="cta-btn" id="quizLockCustomBtn" style="flex: 1;">Lock This In</button>
+              <a class="cta-btn" id="quizLockCustomBtn" href="#" target="_blank" rel="noopener noreferrer" style="flex: 1;">Pick this one</a>
               <button type="button" class="secondary-btn" id="quizRestartBtn">Retake</button>
             </div>
           </div>
         `;
-        document.getElementById('quizLockCustomBtn').addEventListener('click', () => {
-          const val = document.getElementById('quizCustomInput').value.trim();
-          openShareModal({
-            isCustom: true,
-            name: val || 'My Favorite Spot',
-            customName: val,
-            sub: 'YOUR PICK · MANHATTAN'
-          });
-        });
+        const quizCustomInput = document.getElementById('quizCustomInput');
+        const quizLockCustomBtn = document.getElementById('quizLockCustomBtn');
+        function syncQuizCustomPickLink() {
+          const val = quizCustomInput.value.trim() || 'my favorite spot';
+          quizLockCustomBtn.href = whatsAppUrl(val);
+        }
+        quizCustomInput.addEventListener('input', syncQuizCustomPickLink);
+        syncQuizCustomPickLink();
         document.getElementById('quizRestartBtn').addEventListener('click', () => renderQuizStep(1));
         return;
       }
@@ -1546,119 +1441,21 @@
         <div class="quiz-result-box">
           <div class="quiz-step-label">Your Match · Solved in Puzzles ✓</div>
           <h2 class="quiz-question" style="margin-bottom: 2px;">${spot.name}</h2>
-          <div class="modal-sub" style="margin-bottom: 4px;">${spot.topBar}</div>
+          <div class="spot-meta">${spot.topBar}</div>
           <p class="scene-line">${spot.scene}</p>
           <div class="dishes-wrap">
             ${spot.dishes.map((d) => `<span class="dish-chip">${d}</span>`).join('')}
           </div>
+          ${spotLinksHtml(spot)}
           <div class="quiz-actions-row">
-            <button type="button" class="cta-btn" id="quizLockMatchBtn" style="flex: 1;">Lock This In</button>
+            ${pickThisLink(spot.name, spot.address, 'flex: 1;')}
             <button type="button" class="secondary-btn" id="quizRestartBtn">Retake</button>
           </div>
         </div>
       `;
 
-      document.getElementById('quizLockMatchBtn').addEventListener('click', () => {
-        openShareModal({
-          isCustom: false,
-          name: spot.name,
-          sub: spot.topBar
-        });
-      });
-
       document.getElementById('quizRestartBtn').addEventListener('click', () => renderQuizStep(1));
     }
-
-    /* ==========================================================================
-       LOCK-IN / SHARE MODAL
-       ========================================================================== */
-    const shareModal = document.getElementById('shareModal');
-    const closeModalBtn = document.getElementById('closeModalBtn');
-    const modalEyebrow = document.getElementById('modalEyebrow');
-    const modalTitle = document.getElementById('modalTitle');
-    const modalSub = document.getElementById('modalSub');
-    const modalNoteInput = document.getElementById('modalNoteInput');
-    const replyPreview = document.getElementById('replyPreview');
-    const copyReplyBtn = document.getElementById('copyReplyBtn');
-    const smsBtn = document.getElementById('smsBtn');
-    const waBtn = document.getElementById('waBtn');
-
-    let currentSelection = null;
-
-    function buildDefaultReply() {
-      if (!currentSelection) return '';
-      let base = '';
-      if (currentSelection.isCustom) {
-        const place = currentSelection.customName || 'my favorite spot';
-        base = `Skipping the puzzle. Let's do ${place} for lunch!`;
-      } else {
-        base = `Solved it. Let's do ${currentSelection.name} for lunch!`;
-      }
-      const note = modalNoteInput.value.trim();
-      return note ? `${base} (${note})` : base;
-    }
-
-    function syncShareLinks() {
-      const msg = replyPreview.value.trim();
-      const encoded = encodeURIComponent(msg);
-      smsBtn.href = `sms:?body=${encoded}`;
-      waBtn.href = `https://wa.me/?text=${encoded}`;
-    }
-
-    function openShareModal(selection) {
-      currentSelection = selection;
-      modalEyebrow.textContent = selection.isCustom ? 'Your Pick' : 'Locked In';
-      modalTitle.textContent = selection.name;
-      modalSub.textContent = selection.sub;
-      modalNoteInput.value = '';
-      replyPreview.value = buildDefaultReply();
-      copyReplyBtn.textContent = 'Copy Reply';
-      syncShareLinks();
-      shareModal.classList.add('open');
-    }
-
-    function closeShareModal() {
-      shareModal.classList.remove('open');
-    }
-
-    modalNoteInput.addEventListener('input', () => {
-      replyPreview.value = buildDefaultReply();
-      syncShareLinks();
-    });
-
-    replyPreview.addEventListener('input', syncShareLinks);
-
-    copyReplyBtn.addEventListener('click', () => {
-      const text = replyPreview.value;
-      fallbackCopy(text);
-    });
-
-    function fallbackCopy(text) {
-      replyPreview.select();
-      try {
-        document.execCommand('copy');
-      } catch (e) {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).catch(() => {});
-        }
-      }
-      showCopiedState();
-    }
-
-    function showCopiedState() {
-      copyReplyBtn.textContent = 'Copied! ✓';
-      setTimeout(() => {
-        copyReplyBtn.textContent = 'Copy Reply';
-      }, 2000);
-    }
-
-    closeModalBtn.addEventListener('click', closeShareModal);
-    shareModal.addEventListener('click', (e) => {
-      if (e.target === shareModal) closeShareModal();
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeShareModal();
-    });
 
     /* ==========================================================================
        INIT
