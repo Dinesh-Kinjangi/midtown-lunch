@@ -799,7 +799,7 @@
           'Fusilli Arrabbiata'
         ],
         website: 'https://www.lartusi.com/',
-        maps: 'https://www.google.com/maps/search/228%20West%2010th%20Street%2C%20New%20York%2C%20NY%2010014',
+        maps: 'https://www.google.com/maps/search/?api=1&query=L%27Artusi%2C+228+W+10th+St%2C+New+York%2C+NY+10014',
         address: '228 W 10th St, New York, NY'
       },
       {
@@ -822,7 +822,7 @@
           'Cacio e Pepe'
         ],
         website: 'https://www.cafelucenyc.com/midtown-east',
-        maps: 'https://www.google.com/maps/search/?api=1&query=Cafe%20Luce%20Midtown%20East%20235%20E%2053rd%20St%20New%20York%20NY%2010022',
+        maps: 'https://www.google.com/maps/search/?api=1&query=Cafe+Luce+Midtown+East%2C+235+E+53rd+St%2C+New+York%2C+NY+10022',
         address: '235 E 53rd St, New York, NY'
       },
       {
@@ -844,7 +844,7 @@
           'Bibimbap'
         ],
         website: 'https://www.hernameishan.com/',
-        maps: 'https://www.google.com/maps/search/?api=1&query=Her+Name+is+Han%2C+17+E+31st+St%2C+New+York%2C+NY',
+        maps: 'https://www.google.com/maps/search/?api=1&query=Her+Name+is+Han%2C+17+E+31st+St%2C+New+York%2C+NY+10016',
         address: '17 E 31st St, New York, NY'
       },
       {
@@ -866,7 +866,7 @@
           'Panang Curry'
         ],
         website: 'https://mitrthainyc.com/',
-        maps: 'https://www.google.com/maps?q=37+West+46th+Street+New+York+NY',
+        maps: 'https://www.google.com/maps/search/?api=1&query=Mitr+Thai+Restaurant%2C+37+W+46th+St%2C+New+York%2C+NY+10036',
         address: '37 W 46th St, New York, NY'
       }
     ];
@@ -880,7 +880,7 @@
     }
 
     function spotLinksHtml(spot) {
-      return `<p class="spot-links"><a href="${spot.website}" target="_blank" rel="noopener noreferrer">Website</a><span aria-hidden="true">·</span><a href="${spot.maps}" target="_blank" rel="noopener noreferrer">Map</a></p>`;
+      return `<p class="spot-links"><a href="${spot.website}" target="_blank" rel="noopener noreferrer">Website</a><span aria-hidden="true">·</span><a href="${spot.maps}" target="_blank" rel="noopener noreferrer">Photos &amp; reviews</a></p>`;
     }
 
     function pickThisLink(name, address, extraStyle) {
