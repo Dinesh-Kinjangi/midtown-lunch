@@ -732,9 +732,15 @@
       .cta-btn { min-height: 52px; }
       .subtitle { font-size: 0.95rem; white-space: nowrap; }
     }
+    /* Quiet seasonal snow */
+    .snow { position: fixed; inset: 0; pointer-events: none; z-index: 5; overflow: hidden; }
+    .snow i { position: absolute; top: -12px; border-radius: 50%; background: #9FB3C8; opacity: 0.5; animation: fall linear infinite; }
+    @keyframes fall { to { transform: translate3d(var(--drift), 105vh, 0); } }
+    @media (prefers-reduced-motion: reduce) { .snow { display: none; } }
   </style>
 </head>
 <body>
+  <div class="snow" aria-hidden="true"></div>
   <div class="container">
     <!-- Header -->
     <header class="header">
@@ -1282,6 +1288,20 @@
     /* ==========================================================================
        INIT
        ========================================================================== */
+    (function () {
+      const snow = document.querySelector('.snow');
+      const n = window.innerWidth < 600 ? 18 : 32;
+      for (let i = 0; i < n; i++) {
+        const f = document.createElement('i');
+        const size = 3 + Math.random() * 4;
+        f.style.width = f.style.height = size + 'px';
+        f.style.left = Math.random() * 100 + 'vw';
+        f.style.setProperty('--drift', (Math.random() * 60 - 30) + 'px');
+        f.style.animationDuration = (12 + Math.random() * 14) + 's';
+        f.style.animationDelay = (-Math.random() * 26) + 's';
+        snow.appendChild(f);
+      }
+    })();
     renderAllCards();
   </script>
 </body>
