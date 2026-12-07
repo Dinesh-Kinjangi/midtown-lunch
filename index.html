@@ -729,10 +729,6 @@
 
     <!-- Navigation -->
     <div class="nav-wrap">
-      <div class="tabs" role="tablist">
-        <button type="button" class="tab-btn active" id="tabPuzzlesBtn" role="tab" aria-selected="true">The Puzzles</button>
-        <button type="button" class="tab-btn" id="tabQuizBtn" role="tab" aria-selected="false">The 3-Question Quiz</button>
-      </div>
 
       <div class="status-bar" id="puzzlesStatusBar">
         <span class="solved-pill" id="solvedCounter">0 / 4 solved</span>
@@ -768,11 +764,6 @@
         </div>
       </section>
     </main>
-
-    <!-- TAB 2: THE 3-QUESTION QUIZ -->
-    <section id="panelQuiz" class="tab-panel" aria-label="The 3-Question Quiz">
-      <div class="quiz-card" id="quizContainer"></div>
-    </section>
   </div>
 
   <script>
@@ -1264,204 +1255,19 @@
     syncCustomPickLink();
 
     /* ==========================================================================
-       TABS SWITCHING
+       AFTER SHE PICKS
        ========================================================================== */
-    const tabPuzzlesBtn = document.getElementById('tabPuzzlesBtn');
-    const tabQuizBtn = document.getElementById('tabQuizBtn');
-    const panelPuzzles = document.getElementById('panelPuzzles');
-    const panelQuiz = document.getElementById('panelQuiz');
-    const puzzlesStatusBar = document.getElementById('puzzlesStatusBar');
-
-    function switchTab(tab) {
-      const isPuzzles = tab === 'puzzles';
-      tabPuzzlesBtn.classList.toggle('active', isPuzzles);
-      tabQuizBtn.classList.toggle('active', !isPuzzles);
-      tabPuzzlesBtn.setAttribute('aria-selected', String(isPuzzles));
-      tabQuizBtn.setAttribute('aria-selected', String(!isPuzzles));
-      panelPuzzles.classList.toggle('active', isPuzzles);
-      panelQuiz.classList.toggle('active', !isPuzzles);
-      puzzlesStatusBar.style.display = isPuzzles ? 'flex' : 'none';
-    }
-
-    tabPuzzlesBtn.addEventListener('click', () => switchTab('puzzles'));
-    tabQuizBtn.addEventListener('click', () => switchTab('quiz'));
-
-    /* ==========================================================================
-       TAB 2: THE 3-QUESTION QUIZ
-       ========================================================================== */
-    const quizContainer = document.getElementById('quizContainer');
-    const quizAnswers = { vibe: null, flavor: null, ownSpot: null };
-
-    function renderQuizStep(step) {
-      if (step === 1) {
-        quizContainer.innerHTML = `
-          <div class="quiz-step-label">Question 1 of 3 · The Room</div>
-          <h2 class="quiz-question">What kind of lunch room feels right?</h2>
-          <div class="quiz-options">
-            <button type="button" class="quiz-opt-btn" data-val="lartusi">
-              <div>
-                <span class="quiz-opt-main">Airy, sleek &amp; downtown</span>
-                <span class="quiz-opt-sub">Two stories in the West Village</span>
-              </div>
-              <span>→</span>
-            </button>
-            <button type="button" class="quiz-opt-btn" data-val="cafeluce">
-              <div>
-                <span class="quiz-opt-main">Dim &amp; cozy wine bar</span>
-                <span class="quiz-opt-sub">Intimate, warm, easy to talk</span>
-              </div>
-              <span>→</span>
-            </button>
-            <button type="button" class="quiz-opt-btn" data-val="hernameishan">
-              <div>
-                <span class="quiz-opt-main">Warm brick &amp; tucked away</span>
-                <span class="quiz-opt-sub">Quiet, a little tucked away</span>
-              </div>
-              <span>→</span>
-            </button>
-            <button type="button" class="quiz-opt-btn" data-val="mitrthai">
-              <div>
-                <span class="quiz-opt-main">Colorful &amp; lively</span>
-                <span class="quiz-opt-sub">Busy, colorful room</span>
-              </div>
-              <span>→</span>
-            </button>
-          </div>
-        `;
-        quizContainer.querySelectorAll('[data-val]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            quizAnswers.vibe = btn.dataset.val;
-            renderQuizStep(2);
-          });
-        });
-      } else if (step === 2) {
-        quizContainer.innerHTML = `
-          <div class="quiz-step-label">Question 2 of 3 · The Craving</div>
-          <h2 class="quiz-question">What sounds best right now?</h2>
-          <div class="quiz-options">
-            <button type="button" class="quiz-opt-btn" data-val="italian">
-              <div>
-                <span class="quiz-opt-main">Fresh burrata &amp; handmade pasta</span>
-                <span class="quiz-opt-sub">Warm focaccia, cacio e pepe, or chilies</span>
-              </div>
-              <span>→</span>
-            </button>
-            <button type="button" class="quiz-opt-btn" data-val="korean">
-              <div>
-                <span class="quiz-opt-main">Small plates and lunch trays</span>
-                <span class="quiz-opt-sub">Black sesame tofu, corn croquettes, rice cakes</span>
-              </div>
-              <span>→</span>
-            </button>
-            <button type="button" class="quiz-opt-btn" data-val="thai">
-              <div>
-                <span class="quiz-opt-main">Spice, maybe a curry</span>
-                <span class="quiz-opt-sub">Tom yum corn ribs, salads, rich curry</span>
-              </div>
-              <span>→</span>
-            </button>
-          </div>
-        `;
-        quizContainer.querySelectorAll('[data-val]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            quizAnswers.flavor = btn.dataset.val;
-            renderQuizStep(3);
-          });
-        });
-      } else if (step === 3) {
-        quizContainer.innerHTML = `
-          <div class="quiz-step-label">Question 3 of 3 · Plot Twist</div>
-          <h2 class="quiz-question">Want to see your match, or do you already have a place in mind?</h2>
-          <div class="quiz-options">
-            <button type="button" class="quiz-opt-btn" data-val="match">
-              <div>
-                <span class="quiz-opt-main">Show me my match</span>
-                <span class="quiz-opt-sub">Just pick a spot for me</span>
-              </div>
-              <span>→</span>
-            </button>
-            <button type="button" class="quiz-opt-btn" data-val="custom">
-              <div>
-                <span class="quiz-opt-main">I'll pick my own spot</span>
-                <span class="quiz-opt-sub">I have a place in mind I want to take us</span>
-              </div>
-              <span>→</span>
-            </button>
-          </div>
-        `;
-        quizContainer.querySelectorAll('[data-val]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            quizAnswers.ownSpot = btn.dataset.val;
-            renderQuizResult();
-          });
-        });
-      }
-    }
-
-    function renderQuizResult() {
-      if (quizAnswers.ownSpot === 'custom') {
-        quizContainer.innerHTML = `
-          <div class="quiz-result-box">
-            <div class="quiz-step-label">Your Match · Option 05</div>
-            <h2 class="quiz-question" style="margin-bottom: 4px;">Your Favorite Spot</h2>
-            <p class="scene-line">You're calling it. Drop the name below.</p>
-            <input type="text" id="quizCustomInput" class="text-input" placeholder="Restaurant name (optional)..." maxlength="80" />
-            <div class="quiz-actions-row">
-              <a class="cta-btn" id="quizLockCustomBtn" href="#" target="_blank" rel="noopener noreferrer" style="flex: 1;">Pick this one</a>
-              <button type="button" class="secondary-btn" id="quizRestartBtn">Retake</button>
-            </div>
-          </div>
-        `;
-        const quizCustomInput = document.getElementById('quizCustomInput');
-        const quizLockCustomBtn = document.getElementById('quizLockCustomBtn');
-        function syncQuizCustomPickLink() {
-          const val = quizCustomInput.value.trim() || 'my favorite spot';
-          quizLockCustomBtn.href = whatsAppUrl(val);
-        }
-        quizCustomInput.addEventListener('input', syncQuizCustomPickLink);
-        syncQuizCustomPickLink();
-        document.getElementById('quizRestartBtn').addEventListener('click', () => renderQuizStep(1));
-        return;
-      }
-
-      let matchId = 'cafeluce';
-      if (quizAnswers.flavor === 'italian') {
-        matchId = quizAnswers.vibe === 'lartusi' ? 'lartusi' : 'cafeluce';
-      } else if (quizAnswers.flavor === 'korean') {
-        matchId = 'hernameishan';
-      } else if (quizAnswers.flavor === 'thai') {
-        matchId = 'mitrthai';
-      }
-
-      // Auto-unlock in Tab 1
-      solveCard(matchId);
-      const spot = SPOTS.find((s) => s.id === matchId);
-
-      quizContainer.innerHTML = `
-        <div class="quiz-result-box">
-          <div class="quiz-step-label">Your Match · Solved in Puzzles ✓</div>
-          <h2 class="quiz-question" style="margin-bottom: 2px;">${spot.name}</h2>
-          <div class="spot-meta">${spot.topBar}</div>
-          <p class="scene-line">${spot.scene}</p>
-          <div class="dishes-wrap">
-            ${spot.dishes.map((d) => `<span class="dish-chip">${d}</span>`).join('')}
-          </div>
-          ${spotLinksHtml(spot)}
-          <div class="quiz-actions-row">
-            ${pickThisLink(spot.name, spot.address, 'flex: 1;')}
-            <button type="button" class="secondary-btn" id="quizRestartBtn">Retake</button>
-          </div>
-        </div>
-      `;
-
-      document.getElementById('quizRestartBtn').addEventListener('click', () => renderQuizStep(1));
-    }
+    document.addEventListener('click', (e) => {
+      const link = e.target.closest('a[href*="wa.me"]');
+      if (!link || link.dataset.done) return;
+      link.dataset.done = '1';
+      setTimeout(() => { link.textContent = "Done. I'll book it and send you the time."; }, 400);
+    });
 
     /* ==========================================================================
        INIT
        ========================================================================== */
     renderAllCards();
-    renderQuizStep(1);
   </script>
 </body>
 </html>
