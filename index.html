@@ -874,8 +874,8 @@
     const WHATSAPP_NUMBER = '19789677432';
 
     function whatsAppUrl(name, address) {
-      let msg = `I pick ${name}! 🍽️`;
-      if (address) msg += ` ${address}`;
+      let msg = `I pick ${name}!`;
+      if (address) msg += ` (${address})`;
       return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
     }
 
