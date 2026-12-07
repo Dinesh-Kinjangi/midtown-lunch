@@ -847,7 +847,7 @@
         <div class="option5-body">
           <div class="option5-copy">
             <h2 class="option5-title">Your Favorite Spot</h2>
-            <p class="option5-desc">Already have a place in mind you've been wanting to go to—or a neighborhood go-to you love? Drop it here and I'm in.</p>
+            <p class="option5-desc">Got a place you've been wanting to try, or a regular you like? Drop it here and I'm in.</p>
           </div>
           <div class="option5-form">
             <input
@@ -910,13 +910,13 @@
         num: '01',
         name: "L'Artusi",
         topBar: 'WEST VILLAGE · 228 W 10TH ST',
-        vibe: 'Sleek two-story downtown Italian with effortlessly chic energy.',
+        vibe: 'Sleek two-story Italian downtown.',
         prefix: "L'",
         suffix: '',
         answer: 'ARTUSI',
         initialScramble: ['S', 'A', 'I', 'T', 'U', 'R'],
-        hint: 'Named after Pellegrino ___, the father of modern Italian cooking.',
-        scene: 'Grabbing a sunlit corner table upstairs, splitting burrata-style starters, and lingering over handmade pasta.',
+        hint: 'Named after Pellegrino ___, who wrote a well-known Italian cookbook.',
+        scene: 'A table upstairs, a couple of starters to share, then pasta.',
         dishes: [
           'Stracciatella Crostone',
           'Roasted Beets',
@@ -929,13 +929,13 @@
         num: '02',
         name: 'Cafe Luce',
         topBar: 'MIDTOWN EAST · 235 E 53RD ST',
-        vibe: 'Dim, intimate neighborhood Italian wine bar made for easy conversation.',
+        vibe: 'Dim, cozy Italian wine bar. Easy to talk.',
         prefix: 'Cafe',
         suffix: '',
         answer: 'LUCE',
         initialScramble: ['C', 'E', 'L', 'U'],
         hint: "The Italian word for 'light.'",
-        scene: 'Ducking off 53rd Street into a warm, low-lit room for fresh focaccia and a plate of cacio e pepe.',
+        scene: 'Duck off 53rd into a low-lit room for focaccia and cacio e pepe.',
         dishes: [
           'Fresh Burrata',
           'Homemade Focaccia',
@@ -949,13 +949,13 @@
         num: '03',
         name: 'Her Name is Han',
         topBar: 'MIDTOWN SOUTH · 17 E 31ST ST',
-        vibe: 'Warm, rustic brick-wall Korean spot with inventive small plates and cozy trays.',
+        vibe: 'Warm brick-wall Korean spot with small plates and lunch trays.',
         prefix: 'Her Name is',
         suffix: '',
         answer: 'HAN',
         initialScramble: ['N', 'H', 'A'],
-        hint: 'A classic three-letter Korean name—and the river running through Seoul.',
-        scene: 'Warm brick walls, thoughtful wooden lunch trays, and sharing crispy corn croquettes across the table.',
+        hint: 'A short Korean name, and the river that runs through Seoul.',
+        scene: 'Brick walls, wooden lunch trays, and corn croquettes to share.',
         dishes: [
           'Black Sesame Tofu',
           'Corn & Cream Croquettes',
@@ -968,12 +968,12 @@
         num: '04',
         name: 'Mitr Thai',
         topBar: 'MIDTOWN WEST · 37 W 46TH ST',
-        vibe: 'Colorful, elevated two-story regional Thai with bold, vibrant flavors.',
+        vibe: 'Colorful two-story Thai in Midtown.',
         prefix: '',
         suffix: 'Thai',
         answer: 'MITR',
         initialScramble: ['T', 'R', 'M', 'I'],
-        hint: "Means 'friend' in Thai—four letters starting with M.",
+        hint: "Thai for 'friend.' Four letters, starts with M.",
         scene: 'A bright, lively Midtown room where we order way too many small plates starting with the corn ribs.',
         dishes: [
           'Tom Yum Corn Ribs',
@@ -1405,7 +1405,7 @@
             <button type="button" class="quiz-opt-btn" data-val="lartusi">
               <div>
                 <span class="quiz-opt-main">Airy, sleek &amp; downtown</span>
-                <span class="quiz-opt-sub">Two-story West Village energy</span>
+                <span class="quiz-opt-sub">Two stories in the West Village</span>
               </div>
               <span>→</span>
             </button>
@@ -1419,14 +1419,14 @@
             <button type="button" class="quiz-opt-btn" data-val="hernameishan">
               <div>
                 <span class="quiz-opt-main">Warm brick &amp; tucked away</span>
-                <span class="quiz-opt-sub">Rustic, unhurried, hidden-gem feel</span>
+                <span class="quiz-opt-sub">Quiet, a little tucked away</span>
               </div>
               <span>→</span>
             </button>
             <button type="button" class="quiz-opt-btn" data-val="mitrthai">
               <div>
                 <span class="quiz-opt-main">Colorful &amp; lively</span>
-                <span class="quiz-opt-sub">Vibrant room with high energy</span>
+                <span class="quiz-opt-sub">Busy, colorful room</span>
               </div>
               <span>→</span>
             </button>
@@ -1452,14 +1452,14 @@
             </button>
             <button type="button" class="quiz-opt-btn" data-val="korean">
               <div>
-                <span class="quiz-opt-main">Inventive small plates &amp; cozy trays</span>
+                <span class="quiz-opt-main">Small plates and lunch trays</span>
                 <span class="quiz-opt-sub">Black sesame tofu, corn croquettes, rice cakes</span>
               </div>
               <span>→</span>
             </button>
             <button type="button" class="quiz-opt-btn" data-val="thai">
               <div>
-                <span class="quiz-opt-main">Bold spice &amp; bright flavors</span>
+                <span class="quiz-opt-main">Spice, maybe a curry</span>
                 <span class="quiz-opt-sub">Tom yum corn ribs, salads, rich curry</span>
               </div>
               <span>→</span>
@@ -1475,12 +1475,12 @@
       } else if (step === 3) {
         quizContainer.innerHTML = `
           <div class="quiz-step-label">Question 3 of 3 · Plot Twist</div>
-          <h2 class="quiz-question">Want to see your match, or do you already have a favorite spot in mind?</h2>
+          <h2 class="quiz-question">Want to see your match, or do you already have a place in mind?</h2>
           <div class="quiz-options">
             <button type="button" class="quiz-opt-btn" data-val="match">
               <div>
                 <span class="quiz-opt-main">Show me my match</span>
-                <span class="quiz-opt-sub">Unlock the spot that fits my mood</span>
+                <span class="quiz-opt-sub">Just pick a spot for me</span>
               </div>
               <span>→</span>
             </button>
@@ -1508,7 +1508,7 @@
           <div class="quiz-result-box">
             <div class="quiz-step-label">Your Match · Option 05</div>
             <h2 class="quiz-question" style="margin-bottom: 4px;">Your Favorite Spot</h2>
-            <p class="scene-line">Love it—you're calling the shot. Drop the name below and let's make it happen.</p>
+            <p class="scene-line">You're calling it. Drop the name below.</p>
             <input type="text" id="quizCustomInput" class="text-input" placeholder="Restaurant name (optional)..." maxlength="80" />
             <div class="quiz-actions-row">
               <button type="button" class="cta-btn" id="quizLockCustomBtn" style="flex: 1;">Lock This In</button>
@@ -1544,7 +1544,7 @@
 
       quizContainer.innerHTML = `
         <div class="quiz-result-box">
-          <div class="quiz-step-label">Your Match · Unlocked in Puzzles ✓</div>
+          <div class="quiz-step-label">Your Match · Solved in Puzzles ✓</div>
           <h2 class="quiz-question" style="margin-bottom: 2px;">${spot.name}</h2>
           <div class="modal-sub" style="margin-bottom: 4px;">${spot.topBar}</div>
           <p class="scene-line">${spot.scene}</p>
@@ -1590,9 +1590,9 @@
       let base = '';
       if (currentSelection.isCustom) {
         const place = currentSelection.customName || 'my favorite spot';
-        base = `Skipping the puzzle—let's do ${place} for lunch!`;
+        base = `Skipping the puzzle. Let's do ${place} for lunch!`;
       } else {
-        base = `Solved it—let's do ${currentSelection.name} for lunch!`;
+        base = `Solved it. Let's do ${currentSelection.name} for lunch!`;
       }
       const note = modalNoteInput.value.trim();
       return note ? `${base} (${note})` : base;
