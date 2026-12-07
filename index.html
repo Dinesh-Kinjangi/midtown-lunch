@@ -717,6 +717,20 @@
       background: var(--bg);
     }
 
+    /* Phone tuning */
+    html { -webkit-text-size-adjust: 100%; }
+    button, a, .slot-tile { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+    .text-input { font-size: 16px; }
+    @media (max-width: 480px) {
+      body { padding: 20px 14px 48px; }
+      .answer-row { gap: 6px; padding: 12px 6px; }
+      .slots-group { gap: 5px; flex-wrap: nowrap; }
+      .bank-row { gap: 6px; }
+      .slot-tile, .bank-tile { width: 36px; height: 44px; font-size: 1.05rem; }
+      .backspace-btn { height: 44px; padding: 0 10px; }
+      .tool-btn { font-size: 0.78rem; padding: 8px 11px; min-height: 36px; }
+      .cta-btn { min-height: 52px; }
+    }
   </style>
 </head>
 <body>
